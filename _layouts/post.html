@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<article>
+  <h1>{{ page.title | escape }}</h1>
+  <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time>
+  {{ content }}
+</article>
+{% if content contains 'language-mermaid' %}
+  <script defer src="{{ '/assets/js/sequence.js' | relative_url }}"></script>
+{% endif %}

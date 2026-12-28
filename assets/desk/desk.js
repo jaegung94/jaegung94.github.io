@@ -343,3 +343,11 @@ function initDesk(model, exitDesk) {
     }
   };
 }
+
+initDesk(buildDesk(), () => {
+  if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) {
+    history.back();
+  } else {
+    location.assign('/posts/');
+  }
+}).enter();

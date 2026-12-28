@@ -1,0 +1,23 @@
+---
+layout: default
+title: 사진
+permalink: /photo/
+---
+
+{% assign files = site.static_files | sort: 'path' | reverse %}
+{% assign formats = '.jpg,.jpeg,.webp,.png,.gif,.avif' | split: ',' %}
+{% assign count = 0 %}
+<div class="photos">
+  {% for file in files %}
+    {% assign extension = file.extname | downcase %}
+    {% if file.path contains '/assets/photos/' and formats contains extension %}
+      {% assign count = count | plus: 1 %}
+      {% assign caption = file.basename | replace: '_', ' ' | escape %}
+      <a href="{{ file.path | relative_url | escape }}">
+        <img src="{{ file.path | relative_url | escape }}" loading="lazy" alt="{{ caption }}">
+        <span>{{ caption }}</span>
+      </a>
+    {% endif %}
+  {% endfor %}
+</div>
+{% if count == 0 %}<p class="empty">아직 사진이 없습니다.</p>{% endif %}

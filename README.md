@@ -1,9 +1,34 @@
 # [jaegung94.dev](https://jaegung94.github.io/)
 
-직접 구축하고 테스트한 기술, 사용 중인 기기와 일상을 기록합니다.
+[**새 글 쓰기**](https://github.com/jaegung94/jaegung94.github.io/new/main/_posts?value=---%0Atitle%3A%20%22%EA%B8%80%20%EC%A0%9C%EB%AA%A9%22%0Atags%3A%20%5BDocker%2C%20Infra%5D%0A---%0A%0A%EC%97%AC%EA%B8%B0%EC%97%90%20%EB%B3%B8%EB%AC%B8%EC%9D%84%20%EC%9E%91%EC%84%B1%ED%95%A9%EB%8B%88%EB%8B%A4.%0A) · [글 수정](_posts) · [사진 올리기](https://github.com/jaegung94/jaegung94.github.io/upload/main/assets/photos) · [배포 확인](https://github.com/jaegung94/jaegung94.github.io/actions)
 
-[글](https://jaegung94.github.io/posts/) · [태그](https://jaegung94.github.io/tags/) · [책상](https://jaegung94.github.io/desk/) · [사진](https://jaegung94.github.io/photo/) · [소개](https://jaegung94.github.io/about/)
+## 웹에서 글 쓰기
+
+1. **새 글 쓰기**를 누르고 파일명을 `2026-12-28-docker-network.md`처럼 입력합니다. 날짜는 작성일로, 뒤의 이름은 글마다 다르게 정합니다.
+2. 아래 형식으로 제목과 태그, 본문을 작성합니다. 날짜는 파일명에서 가져옵니다.
+3. **Commit changes…**를 눌러 `main`에 저장합니다. GitHub Pages가 [글 목록](https://jaegung94.github.io/posts/)과 [태그](https://jaegung94.github.io/tags/)를 자동으로 갱신합니다.
+
+```md
+---
+title: "글 제목"
+tags: [Docker, Infra]
+---
+
+여기에 본문을 작성합니다.
+```
+
+기존 글은 [\_posts](_posts)에서 파일을 열고 연필 아이콘을 누르면 수정할 수 있습니다. 예시 글의 주소는 `/posts/docker-network/`입니다. 제목만 바꾸면 주소가 유지됩니다.
+
+**이 저장소는 공개되어 있습니다.** 커밋한 글과 사진은 사이트에 표시되지 않아도 GitHub에서 볼 수 있습니다. 비공개 초안이나 민감한 정보는 올리지 마세요.
+
+## 사진과 소개
+
+- 글에 넣을 이미지는 [assets/images](https://github.com/jaegung94/jaegung94.github.io/upload/main/assets/images)에 올리고 본문에 `![사진 설명](/assets/images/desk.jpg)`로 넣습니다.
+- [사진](https://jaegung94.github.io/photo/)에 올릴 파일은 [assets/photos](assets/photos)에 추가합니다. 파일명에서 확장자를 뺀 부분이 설명으로 표시됩니다.
+- [소개 글](_pages/about.md)과 [프로필 사진](assets/profile.jpeg)은 따로 수정할 수 있습니다.
+
+[GitHub Pages 글 작성 안내](https://docs.github.com/ko/pages/setting-up-a-github-pages-site-with-jekyll/adding-content-to-your-github-pages-site-using-jekyll)
 
 ## 저작권
 
-© 2026 jaegung94. 직접 작성한 글과 촬영한 사진의 저작권은 jaegung94에게 있습니다.
+© 2026 jaegung94. 직접 작성한 글과 촬영한 사진의 저작권은 작성자에게 있습니다.
