@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff">
+  <meta name="description" content="jaegung94가 직접 구축하고 테스트한 이야기와 사진, 매일 사용하는 책상과 장비를 모아 둔 공간입니다.">
+  <title>태그 · jaegung94.dev</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./palette.css">
+  <link rel="stylesheet" href="./desk.css">
+  <link rel="stylesheet" href="./blog.css">
+  <script id="blog-content" type="application/json">[]</script>
+  <script id="profile-photo" type="application/json">"./profile.jpeg"</script>
+  <script defer src="./entries.js?v=af367f7a0f56"></script>
+  <script defer src="./markdown.js"></script>
+  <script defer src="./renderer.js"></script>
+  <script defer src="./devices.js"></script>
+  <script defer src="./desk.js"></script>
+  <script defer src="./blog.js"></script>
+</head>
+<body data-start="blog">
+  <div class="journal">
+    <header class="masthead">
+      <a class="wordmark" href="/posts" aria-label="jaegung94.dev 홈">jaegung94<span>.dev</span></a>
+      <nav class="site-nav" aria-label="사이트 메뉴">
+        <a href="/posts">글</a>
+        <a href="/tags" aria-current="page">태그</a>
+        <a href="/desk">책상</a>
+        <a href="/photo">사진</a>
+        <a href="/about">소개</a>
+      </nav>
+    </header>
+    <main class="entries" aria-label="태그" aria-live="polite">
+      <div class="tag-list"><a aria-current="true" href="/tags">전체</a><a href="/tags/infra">#Infra<small> 2편</small></a></div><ul class="posts"><li><a href="/posts/cloud-architecture-design-methodology"><span>Cloud Architecture Design Methodology</span><time datetime="2026-12-28">2026. 12. 28.</time><p>인프라를 운영하다 보면 아키텍처 구성도를 볼 일이 상당히 많다. 처음 보는 구성도라면 일단 트래픽이 어디로 들어와서 어디로 나가는지부터 따라가 본다. 중간에 모르는 장비가 있으면 어떤 역할을 하는지 확인하고, VPC가 여러 개라면 라우팅 테이블도 한번 열어본다.</p></a></li><li><a href="/posts/sre-methodology"><span>SRE Methodology</span><time datetime="2026-12-28">2026. 12. 28.</time><p>SRE(Site Reliability Engineering, 사이트 신뢰성 엔지니어링) Google에서 발전시킨 서비스 운영 방법론으로, 소프트웨어 엔지니어링 기법을 활용하여 서비스의 신뢰성, 가용성, 확장성 및 운영 효율성을 확보하는 접근 방식이다.</p></a></li></ul>
+    </main>
+    <footer>© 2026 jaegung94</footer>
+  </div>
+  <div class="desk-page" hidden>
+  <header aria-label="jaegung94의 책상">
+    <button class="desk-back" type="button" title="이전 화면으로 돌아가기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      돌아가기
+    </button>
+    <div class="settings">
+      <div class="perspective">
+        <button class="views icon" aria-expanded="false" aria-controls="angles" aria-label="시점과 확대 비율" title="시점과 확대 비율">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10 9-5m-9 5L3 7m9 5v10"/></svg>
+        </button>
+        <div id="angles" role="group" aria-label="시점과 확대 비율" hidden>
+          <div class="directions">
+            <button aria-pressed="true">기본 시점</button>
+            <button aria-pressed="false">오른쪽에서</button>
+            <button aria-pressed="false">정면에서</button>
+            <button aria-pressed="false">위에서</button>
+            <button aria-pressed="false">뒤에서</button>
+            <button class="keyboard-view" aria-pressed="false" hidden>키보드 확대</button>
+          </div>
+          <div class="scale">
+            <button class="out icon" aria-label="축소" title="축소"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12H18"/></svg></button>
+            <button class="zoom" aria-label="확대 비율 초기화" title="원래 크기">100%</button>
+            <button class="in icon" aria-label="확대" title="확대"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12H18M12 6v12"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <button class="theme icon" aria-label="야간 모드" title="조명 켜기" aria-pressed="false">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.4A9.3 9.3 0 0 1 9.5 3a9.35 9.35 0 1 0 11.4 11.4Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.75 1.75m11.3 11.3 1.75 1.75M4.6 19.4l1.75-1.75m11.3-11.3 1.75-1.75"/></svg>
+      </button>
+    </div>
+  </header>
+  <main>
+    <section class="viewport" aria-label="3D 책상">
+      <div class="shade" aria-hidden="true"><div></div></div>
+      <canvas id="scene" tabindex="0" aria-label="책상 모형. 드래그나 방향키로 회전, Shift와 함께 이동, 더하기와 빼기로 확대 및 축소, 0으로 초기화합니다."></canvas>
+      <div class="lamp-light" aria-hidden="true"></div>
+      <noscript>3D 책상을 보려면 JavaScript를 켜 주세요.</noscript>
+    </section>
+    <div class="captions">
+      <nav class="inventory" aria-label="장비 목록"></nav>
+      <section class="detail" aria-label="장비 상세 정보" hidden>
+        <button class="prev icon" aria-label="이전 장비" title="이전 장비"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <div class="info" aria-live="polite">
+          <a target="_blank" rel="noopener noreferrer"><span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 13 10-10M4 3h9v9"/></svg></a>
+          <p></p>
+        </div>
+        <button class="next icon" aria-label="다음 장비" title="다음 장비"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </section>
+    </div>
+  </main>
+  </div>
+</body>
+</html>

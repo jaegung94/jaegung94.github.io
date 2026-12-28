@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <base href="../../">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff">
+  <meta name="description" content="SRE(Site Reliability Engineering, 사이트 신뢰성 엔지니어링) Google에서 발전시킨 서비스 운영 방법론으로, 소프트웨어 엔지니어링 기법을 활용하여 서비스의 신뢰성, 가용성, 확장성 및 운영 효율성을 확보하는 접근 방식이다.">
+  <title>SRE Methodology · jaegung94.dev</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./palette.css">
+  <link rel="stylesheet" href="./desk.css">
+  <link rel="stylesheet" href="./blog.css">
+  <script id="blog-content" type="application/json">[]</script>
+  <script id="profile-photo" type="application/json">"./profile.jpeg"</script>
+  <script defer src="./entries.js?v=af367f7a0f56"></script>
+  <script defer src="./markdown.js"></script>
+  <script defer src="./renderer.js"></script>
+  <script defer src="./devices.js"></script>
+  <script defer src="./desk.js"></script>
+  <script defer src="./blog.js"></script>
+</head>
+<body data-start="blog">
+  <div class="journal">
+    <header class="masthead">
+      <a class="wordmark" href="/posts" aria-label="jaegung94.dev 홈">jaegung94<span>.dev</span></a>
+      <nav class="site-nav" aria-label="사이트 메뉴">
+        <a href="/posts" aria-current="page">글</a>
+        <a href="/tags">태그</a>
+        <a href="/desk">책상</a>
+        <a href="/photo">사진</a>
+        <a href="/about">소개</a>
+      </nav>
+    </header>
+    <main class="entries" aria-label="글" aria-live="polite">
+      <article><h1>SRE Methodology</h1><time datetime="2026-12-28">2026. 12. 28.</time><div class="markdown"><h2>SRE란 무엇인가?</h2><p>SRE(Site Reliability Engineering, 사이트 신뢰성 엔지니어링)</p><p>Google에서 발전시킨 서비스 운영 방법론으로, 소프트웨어 엔지니어링 기법을 활용하여 서비스의 신뢰성, 가용성, 확장성 및 운영 효율성을 확보하는 접근 방식이다.</p><p>쉽게 말하면!!</p><p>서비스를 얼마나 안정적으로 운영해야 하는지 정량적으로 정의하고, 반복적인 운영 업무를 줄이고 장애가 재발하지 않도록 엔지니어링을 통해 지속적으로 개선해 나가는 방법론이라고 보면 된다.</p><h2>기존 인프라 운영과 SRE의 차이</h2><p>많은 기업에서는 기존 인프라 운영 방식을 기반으로 SRE 방법론을 조금씩 적용해 나가고 있을 거라고 생각한다.</p><table><tr><th>구분</th><th>전통적인 인프라 운영</th><th>SRE</th></tr><tr><td>목표</td><td>시스템 안정적 운영</td><td>서비스 신뢰성 목표 달성</td></tr><tr><td>장애 대응</td><td>장애 발생 후 복구</td><td>복구 및 구조적 재발 방지</td></tr><tr><td>모니터링</td><td>인프라 리소스 중심</td><td>사용자 경험 중심</td></tr><tr><td>변경 관리</td><td>절차 및 승인 중심</td><td>위험도 및 신뢰성 지표 기반</td></tr><tr><td>반복 업무</td><td>매뉴얼 기반 수행</td><td>코드 기반 자동화</td></tr><tr><td>장애 분석</td><td>원인 및 책임 확인</td><td>시스템 개선 및 학습</td></tr><tr><td>가용성</td><td>최대한 100% 지향</td><td>합의된 신뢰성 목표 설정</td></tr><tr><td>운영 인력</td><td>시스템 증가에 따라 증가</td><td>자동화를 통한 증가 억제</td></tr></table><p>그런데 이렇게 표로 정리해 놓고 보니 조금 애매한 부분이 있다.</p><p>기존에도 장애가 발생하면 원인 분석을 하고 재발 방지 대책을 수립했다. 반복적으로 수행하는 작업은 Shell Script로 만들어서 사용하기도 했다. 그럼 기존에 하던 업무와 SRE는 도대체 뭐가 다른 걸까...?</p><p>개인적으로는 <strong>서비스가 얼마나 안정적으로 운영되고 있는지, 그리고 그 결과에 따라 다음에 어떤 작업을 할 것인지</strong>를 정하는 과정이 가장 흥미로웠다.</p><h2>서비스는 얼마나 안정적이어야 할까?</h2><p>예를 들어 은행 앱에서 계좌 잔액을 조회한다고 가정해 보자.</p><p>EC2도 정상이고, EKS에 올라가 있는 Pod도 전부 Running 상태다. 그런데 내가 잔액 조회 버튼을 눌렀을 때 한참을 기다려도 잔액이 나오지 않는다.</p><p>이때 인프라 담당자가 서버는 전부 정상이라고 하면... 과연 서비스를 정상적으로 이용할 수 있다고 이야기할 수 있을까?</p><p>일단 잔액 조회가 잘 되고 있다는 걸 어떻게 확인할지부터 정해 봐야 한다.</p><h3>SLI / SLO / SLA</h3><table><tr><th>구분</th><th>의미</th><th>잔액 조회 API 예시</th></tr><tr><td>SLI (Service Level Indicator)</td><td>실제로 측정한 서비스 수준</td><td>최근 28일간 유효한 조회 요청의 99.97%가 성공했다.</td></tr><tr><td>SLO (Service Level Objective)</td><td>달성하고자 하는 서비스 수준</td><td>최근 28일간 유효한 조회 요청의 99.99%가 성공해야 한다.</td></tr><tr><td>SLA (Service Level Agreement)</td><td>서비스 제공자와 고객 간 합의한 서비스 수준 및 조건</td><td>계약에 명시한 가용성에 미달할 경우 약정에 따라 보상한다.</td></tr></table><p>위 수치는 이해를 돕기 위해 임의로 정했다.</p><p>그런데 여기서도 한 가지 더 생각해 볼 부분이 있다. 잔액 조회에 10초가 걸렸는데 응답은 HTTP 200으로 내려왔다. 그럼 이 요청은 성공한 걸까?</p><p>정상적으로 잔액을 반환했다면 성공률에는 성공으로 집계할 수 있다. 다만 응답시간까지 관리하려면 별도의 목표가 필요하다.</p><ul><li><strong>성공률</strong>은 유효한 조회 요청 중 정상적으로 잔액을 반환한 비율로 본다.</li><li><strong>응답시간</strong>은 정상적으로 잔액을 반환한 요청 중 500ms 이내에 응답한 비율로 보고, 목표를 99%로 잡는다.</li></ul><p>이렇게 되면 위 요청은 첫 번째 기준은 충족하지만 두 번째 기준은 충족하지 못한다.</p><p>또 API 서버에서 측정한 응답시간과 실제 사용자가 앱에서 잔액을 확인하기까지 걸린 시간에도 차이가 있을 수 있다. 어디서부터 어디까지 측정할 것인지에 따라 지표가 달라지는 것이다.</p><h2>Error Budget (오류 예산)</h2><p>처음에 SLO를 99.99%로 잡았는데, 그럼 나머지 0.01%는 뭘까?</p><p>이게 바로 Error Budget이다.</p><p>최근 28일간 잔액 조회 요청이 1억 건 들어왔다고 가정해 보자. 여기서는 계산을 쉽게 하기 위해 전체 요청이 모두 유효한 요청이라고 가정했다.</p><table><tr><th>항목</th><th class="align-right">값</th></tr><tr><td>전체 요청</td><td class="align-right">100,000,000건</td></tr><tr><td>성공률 목표</td><td class="align-right">99.99%</td></tr><tr><td>목표를 충족하면서 허용할 수 있는 실패 요청</td><td class="align-right">10,000건</td></tr><tr><td>실제 실패 요청</td><td class="align-right">8,000건</td></tr><tr><td>남은 오류 예산</td><td class="align-right">2,000건</td></tr></table><p>실제 성공률은 99.992%로 목표를 달성하고 있다. 그런데 오류 예산은 벌써 80%를 사용했다.</p><p>여기서 궁금한 건 <strong>8,000건이 언제 발생했느냐</strong>이다.</p><p>28일 동안 조금씩 발생한 것과 금일 새벽에 작업을 하고 나서 10분 만에 8,000건이 발생한 것은 대응이 완전히 달라질 수밖에 없다. 후자의 경우라면 남은 2,000건도 금방 소진될 수 있다.</p><p>이렇게 오류 예산을 얼마나 빠르게 소진하고 있는지를 나타내는 지표를 Burn Rate라고 한다.</p><h3>그럼 이걸 변경 작업에 어떻게 활용할 수 있을까?</h3><p>인프라를 운영하다 보면 작업계획서를 작성하고, 유관 부서와 일정을 협의하고, 승인을 받고 나서 실제 작업을 수행하게 된다. 작업 전후로 정상 여부도 확인하고 증적도 남긴다.</p><p>개인적으로 이런 절차가 필요한 이유는 충분히 공감한다. 여러 업체가 하나의 서비스를 운영하는 환경에서는 누가 언제 어떤 작업을 했는지 확인할 수 있어야 하기 때문이다.</p><p>그런데 금일 새벽 작업 이후 오류가 계속 증가하고 있고, 오늘 저녁에는 이미 승인이 완료된 다른 작업이 예정되어 있다면 어떻게 해야 할까?</p><p>이때 개발팀과 운영팀이 아래와 같은 기준을 사전에 합의해 두면 어떨까 싶다.</p><ul><li>오류 예산을 빠르게 소진하고 있다면 예정된 작업이 현재 장애에 영향을 줄 수 있는지 다시 검토한다.</li><li>오류 예산을 모두 소진했다면 일반 기능 배포를 잠시 보류하고 장애 원인 해소에 우선순위를 둔다.</li><li>서비스 복구나 긴급 보안 패치처럼 미루는 쪽이 더 위험한 작업은 별도의 기준으로 판단한다.</li></ul><p>작업 승인을 받을 당시와 실제 작업을 수행하는 시점의 서비스 상태는 다를 수 있다. 개인적으로는 이 부분이 기존 변경관리 절차에 SRE를 적용해 볼 만한 지점이라고 생각한다.</p><h2>모니터링은 어떻게 해야 할까?</h2><p>Google SRE에서는 사용자에게 서비스를 제공하는 시스템을 모니터링할 때 아래 4가지 지표를 중요하게 본다. 이를 Four Golden Signals라고 한다.</p><table><tr><th>구분</th><th>무엇을 확인하는가?</th><th>확인할 수 있는 지표</th></tr><tr><td>Latency</td><td>응답하는 데 얼마나 걸리는가?</td><td>API 응답시간 p95, p99</td></tr><tr><td>Traffic</td><td>요청이 얼마나 들어오는가?</td><td>초당 요청 수(RPS)</td></tr><tr><td>Errors</td><td>요청이 얼마나 실패하는가?</td><td>HTTP 5xx 비율, 거래 실패율</td></tr><tr><td>Saturation</td><td>처리할 수 있는 여유가 얼마나 남았는가?</td><td>CPU 사용률, DB 커넥션 풀 사용률, 대기열 길이</td></tr></table><p>예를 들어 새벽 3시에 EKS Worker Node의 CPU 사용률이 90%가 됐다고 가정해 보자.</p><p><strong>이 알람을 받고 담당자가 지금 당장 일어나서 해야 할 일이 있을까?</strong></p><p>HPA에 의해 Pod가 늘어나고 있고, 신규 Pod를 배치할 공간이 부족해서 Karpenter가 Node를 추가하고 있다. 그동안 응답시간과 성공률도 정상 범위에 있다면 일단 확장이 정상적으로 완료되는지 자동으로 확인하도록 구성할 수 있을 것이다.</p><p>그런데 Subnet에 할당 가능한 IP가 없어서 신규 Pod가 계속 Pending 상태에 머물러 있고 기존 Pod의 응답시간까지 증가하고 있다면 이야기가 달라진다.</p><p>같은 CPU 90% 알람이어도 담당자가 실제로 취해야 하는 조치는 다르다. 야간에 알람을 받는 입장에서는 이 차이가 상당히 크다.</p><h2>Toil은 어떻게 줄일 수 있을까?</h2><p>매일 아침 출근해서 콘솔에 접속한 후 EC2 상태를 확인하고, EKS Pod 상태를 확인하고, 특이사항이 없으면 점검 결과에 '정상'이라고 작성한다고 해 보자.</p><p>하루에 30분 정도 소요된다고 하면 크게 부담되는 업무는 아닐 수도 있다. 그런데 1년에 250일을 근무한다고 가정하면 무려 125시간이다. 여기에 관리 대상이 2배, 3배로 늘어나면 어떻게 될까...?</p><p>이렇게 수동으로 반복해야 하고, 수행하고 나서도 시스템에 지속적인 개선이 남지 않으며, 서비스 규모에 따라 계속 증가하는 운영 업무를 Toil이라고 한다.</p><table><tr><th>기존 업무</th><th>개선해 볼 수 있는 부분</th></tr><tr><td>매일 콘솔에 접속해서 리소스 점검</td><td>정해진 시간에 자동 점검 후 예외 사항만 확인</td></tr><tr><td>인증서 만료일을 엑셀로 관리</td><td>인증서 만료일 수집 및 갱신 실패 알림</td></tr><tr><td>작업 전후 명령어를 수행하고 화면 캡처</td><td>동일한 항목을 자동으로 수집하고 변경 전후 차이 저장</td></tr><tr><td>장애 발생 시 여러 시스템에서 로그 수집</td><td>요청 ID를 기준으로 구간별 로그를 조회할 수 있도록 구성</td></tr></table><p>이 중에서 개인적으로 가장 먼저 해보고 싶은 건 작업 전후 점검이다.</p><p>예를 들어 EKS 작업 전후로 Pod 개수가 동일한지 확인한다고 하면, 작업 중에 HPA가 동작해서 Pod가 4개에서 6개로 늘어난 경우에도 차이가 발생한다.</p><p>오히려 확인하고 싶은 건 현재 필요한 6개의 Pod가 모두 Ready 상태인지, 실제 서비스 요청이 정상적으로 처리되고 있는지일 것이다.</p><p>자동화를 하려고 보니 기존에 사람이 어떤 기준으로 '정상'이라고 판단했는지부터 정리해야 한다. 이 과정 자체도 꽤 의미가 있다고 생각한다.</p><h2>장애가 발생하면 어떻게 대응할까?</h2><p>잔액 조회가 간헐적으로 실패하기 시작했다. 애플리케이션 담당자는 로그를 보고 있고, 인프라 담당자는 ALB와 EKS를 확인하고 있다. 그 와중에 장애 영향도와 복구 예정 시간을 문의하는 연락이 계속 들어온다.</p><p>이때 실제로 장애를 조치하고 있는 사람이 상황 전파까지 계속하게 되면 아무래도 원인 분석과 복구에 집중하기가 어렵다.</p><p>그래서 장애 대응 시 역할을 나누는 것이 중요하다.</p><table><tr><th>역할</th><th>주요 업무</th></tr><tr><td>Incident Commander</td><td>상황을 종합하고 복구 방향 및 우선순위 결정</td></tr><tr><td>Operations Lead</td><td>기술적인 원인 분석과 복구 작업 지휘</td></tr><tr><td>Communications Lead</td><td>고객 및 유관 부서에 진행 상황 공유</td></tr><tr><td>기록 담당자</td><td>시간대별 현상과 작업 내역, 조치 결과 기록</td></tr></table><p>꼭 4명이 있어야 한다는 의미는 아니다. 인원이 적으면 한 사람이 여러 역할을 수행할 수도 있다. 다만 누가 복구를 결정하고 누가 상황을 전파할지는 명확해야 한다.</p><h3>장애가 복구되면 끝일까?</h3><p>Istio Gateway 변경 작업 이후 일부 요청이 실패했고, 이전 설정으로 원복한 후 서비스가 정상화됐다고 가정해 보자.</p><p>장애 보고서에 재발 방지 대책으로 '향후 작업 시 설정값 확인 철저'라고 작성했다면 다음 작업자는 무엇을 더 확인해야 할까?</p><ul><li>잘못된 설정값을 배포 전에 검증할 수 있었을까?</li><li>일부 트래픽에만 먼저 적용해 볼 수 있었을까?</li><li>작업 직후 잔액 조회 API를 호출했다면 장애를 더 빨리 인지할 수 있었을까?</li><li>어떤 조건에서 원복할지 사전에 정해져 있었을까?</li></ul><p>이런 질문을 통해 당시 작업자가 어떤 정보를 가지고 판단했는지 살펴보고, 동일한 상황이 발생했을 때 피해를 줄일 수 있는 방법을 찾는 것이 Blameless Postmortem의 취지다.</p><p>예를 들어 '작업 후 서비스 확인 철저'를 '배포 직후 테스트 계정으로 잔액 조회를 수행하고 응답값까지 검증하는 단계를 배포 파이프라인에 추가한다'로 바꾸면 담당자도 무엇을 해야 할지 알 수 있고, 실제로 개선이 완료됐는지도 확인할 수 있다.</p><h2>배포와 용량 계획도 같이 생각해 보자</h2><p>앞에서 이야기한 일부 트래픽에만 먼저 배포해 보는 방식이 Canary Deployment다. 이때 신규 버전과 기존 버전의 성공률 및 응답시간을 구분해서 볼 수 있어야 한다.</p><p>신규 버전으로 전체 요청의 1%만 전달하고 있는데 그중 10%가 실패한다고 가정해 보자. 기존 버전에서 실패가 없다면 전체 실패율은 0.1%다. 신규 버전을 사용하는 고객 입장에서는 10번 중 1번꼴로 실패하고 있는 셈이다.</p><p>어떤 지표를 보고 다음 단계로 배포를 진행할지까지 정해야겠다는 생각이 든다. 이런 부분이 Release Engineering에서 고민할 내용이다.</p><p>Capacity Planning도 마찬가지다. EKS를 2개의 가용 영역(AZ)에 걸쳐 구성했다고 해 보자.</p><p>평상시에는 각 AZ에서 절반씩 트래픽을 처리하고 있다. 그럼 한쪽 AZ에 장애가 발생했을 때 나머지 한쪽에서 전체 트래픽을 처리할 수 있을까?</p><ul><li>남아 있는 Node만으로 현재 요청을 얼마나 처리할 수 있는가?</li><li>신규 Node가 생성되고 Pod가 Ready 상태가 되기까지 몇 분이 걸리는가?</li><li>남은 AZ의 Subnet에는 신규 Node와 Pod에 할당할 IP가 충분한가?</li><li>그 몇 분 동안 실제 사용자의 요청은 얼마나 실패하는가?</li></ul><p>DR 훈련을 한다면 여기에 한 가지를 더 기록해 보고 싶다.</p><p><strong>모든 Pod가 정상화된 시점과 사용자가 다시 잔액을 정상적으로 조회할 수 있었던 시점은 같았을까?</strong></p><h2>마무리하며</h2><p>처음에는 기존 인프라 운영과 SRE가 도대체 뭐가 다른지 궁금해서 정리를 시작했다.</p><p>정리하다 보니 기존에 해왔던 모니터링, 변경관리, 장애 대응, DR 훈련 등 상당히 많은 부분이 SRE와 맞닿아 있다는 생각이 든다.</p><p>당장 내가 운영하는 환경에 SRE를 적용해 본다면 우선 야간에 발생했던 알람부터 한번 정리해 보고 싶다.</p><p>알람이 몇 번 발생했고, 그중 실제로 사람이 조치한 건 몇 건이었는지, 반대로 사용자는 이미 불편을 겪고 있었는데 알람이 발생하지 않았던 경우는 없었는지 말이다.</p><p>이것만 확인해 봐도 어떤 알람을 개선해야 하고, 어떤 업무를 자동화해야 할지 꽤 많은 이야기가 나올 것 같다.</p><h2>참고 자료</h2><ul><li><a href="https://sre.google/sre-book/service-level-objectives/" rel="noopener noreferrer">Google SRE Book — Service Level Objectives</a></li><li><a href="https://sre.google/workbook/error-budget-policy/" rel="noopener noreferrer">The Site Reliability Workbook — Example Error Budget Policy</a></li><li><a href="https://sre.google/workbook/alerting-on-slos/" rel="noopener noreferrer">The Site Reliability Workbook — Alerting on SLOs</a></li><li><a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="noopener noreferrer">Google SRE Book — Monitoring Distributed Systems</a></li><li><a href="https://sre.google/sre-book/eliminating-toil/" rel="noopener noreferrer">Google SRE Book — Eliminating Toil</a></li><li><a href="https://sre.google/sre-book/managing-incidents/" rel="noopener noreferrer">Google SRE Book — Managing Incidents</a></li><li><a href="https://sre.google/sre-book/postmortem-culture/" rel="noopener noreferrer">Google SRE Book — Postmortem Culture</a></li><li><a href="https://sre.google/sre-book/release-engineering/" rel="noopener noreferrer">Google SRE Book — Release Engineering</a></li></ul></div><div class="tag-list"><a href="/tags/infra">#Infra</a></div><a class="to-list" href="/posts">← 목록</a></article>
+    </main>
+    <footer>© 2026 jaegung94</footer>
+  </div>
+  <div class="desk-page" hidden>
+  <header aria-label="jaegung94의 책상">
+    <button class="desk-back" type="button" title="이전 화면으로 돌아가기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      돌아가기
+    </button>
+    <div class="settings">
+      <div class="perspective">
+        <button class="views icon" aria-expanded="false" aria-controls="angles" aria-label="시점과 확대 비율" title="시점과 확대 비율">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10 9-5m-9 5L3 7m9 5v10"/></svg>
+        </button>
+        <div id="angles" role="group" aria-label="시점과 확대 비율" hidden>
+          <div class="directions">
+            <button aria-pressed="true">기본 시점</button>
+            <button aria-pressed="false">오른쪽에서</button>
+            <button aria-pressed="false">정면에서</button>
+            <button aria-pressed="false">위에서</button>
+            <button aria-pressed="false">뒤에서</button>
+            <button class="keyboard-view" aria-pressed="false" hidden>키보드 확대</button>
+          </div>
+          <div class="scale">
+            <button class="out icon" aria-label="축소" title="축소"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12H18"/></svg></button>
+            <button class="zoom" aria-label="확대 비율 초기화" title="원래 크기">100%</button>
+            <button class="in icon" aria-label="확대" title="확대"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12H18M12 6v12"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <button class="theme icon" aria-label="야간 모드" title="조명 켜기" aria-pressed="false">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.4A9.3 9.3 0 0 1 9.5 3a9.35 9.35 0 1 0 11.4 11.4Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.75 1.75m11.3 11.3 1.75 1.75M4.6 19.4l1.75-1.75m11.3-11.3 1.75-1.75"/></svg>
+      </button>
+    </div>
+  </header>
+  <main>
+    <section class="viewport" aria-label="3D 책상">
+      <div class="shade" aria-hidden="true"><div></div></div>
+      <canvas id="scene" tabindex="0" aria-label="책상 모형. 드래그나 방향키로 회전, Shift와 함께 이동, 더하기와 빼기로 확대 및 축소, 0으로 초기화합니다."></canvas>
+      <div class="lamp-light" aria-hidden="true"></div>
+      <noscript>3D 책상을 보려면 JavaScript를 켜 주세요.</noscript>
+    </section>
+    <div class="captions">
+      <nav class="inventory" aria-label="장비 목록"></nav>
+      <section class="detail" aria-label="장비 상세 정보" hidden>
+        <button class="prev icon" aria-label="이전 장비" title="이전 장비"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <div class="info" aria-live="polite">
+          <a target="_blank" rel="noopener noreferrer"><span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 13 10-10M4 3h9v9"/></svg></a>
+          <p></p>
+        </div>
+        <button class="next icon" aria-label="다음 장비" title="다음 장비"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </section>
+    </div>
+  </main>
+  </div>
+</body>
+</html>
