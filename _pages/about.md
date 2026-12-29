@@ -32,7 +32,7 @@ permalink: /about/
       <span>내 책상 보기</span>
     </a>
   </div>
-  <nav class="about-links" aria-label="여행과 관심사">
+  <nav class="about-links" aria-label="여행과 물건 기록">
     <a class="about-travel" href="/travel-map.html">
       <svg viewBox="0 0 68 62" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
         <path d="m5 24 19-6 19 6 19-6v32l-19 6-19-6-19 6z" fill="white"/>
@@ -44,13 +44,6 @@ permalink: /about/
       <span><strong>내가 가본 우리나라</strong><small>다녀온 곳을 하나씩 표시하는 여행 지도</small></span>
       <span class="about-open">지도 보기</span>
     </a>
-    {% if site.data.youtube.size > 0 %}
-    <a class="about-youtube" href="{{ '/youtube/' | relative_url }}">
-      {% include channel-tv.svg %}
-      <span><strong>즐겨 보는 유튜브</strong><small>경제와 투자, 창업자 인터뷰</small></span>
-      <span class="about-open">채널 보기</span>
-    </a>
-    {% endif %}
     {% if site.data.gear.size > 0 %}
     <a class="about-gear" href="{{ '/gear/' | relative_url }}">
       {% include gear-box.svg %}

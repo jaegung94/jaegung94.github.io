@@ -113,7 +113,6 @@ body {
 .collection-page a:focus-visible { outline: 2px solid #4270ad; outline-offset: 4px; }
 .collection-page main { width: 90%; max-width: 43rem; margin-bottom: 5rem; }
 .collection-title { text-align: center; padding: 3.5rem 0 3rem; }
-.collection-title svg { width: 5.3rem; display: block; margin: 0 auto 1rem; }
 .collection-page h1 {
   margin: 0;
   font: 700 clamp(1.75rem, 4vw, 2.5rem)/1.35 serif;
@@ -124,48 +123,12 @@ body {
   line-height: inherit;
   background: linear-gradient(transparent 65%, #ffed78 65%, #ffed78 94%, transparent 94%);
 }
-.channel-group {
-  display: grid;
-  grid-template-columns: 24% minmax(0, 1fr);
-  border-top: 1px solid #dee4e9;
-}
-.channel-group:last-child { border-bottom: 1px solid #dee4e9; }
-.channel-group h2 {
-  color: #566275;
-  margin: 0;
-  font-size: .92em;
-  line-height: 1.8;
-  padding: 1.7rem .25rem;
-}
-.channel-group ul { list-style: none; padding: 0; margin: 0; }
-.channel-group li + li { border-top: 1px solid #e9edf1; }
-.channel-group a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.7rem .25rem;
-}
-.channel-group strong { font-size: 1.16em; letter-spacing: -.035em; }
-.channel-group small {
-  display: block;
-  margin-top: .35rem;
-  color: #566275;
-  font-size: .92em;
-  line-height: 1.65;
-}
-.channel-group svg { width: 1.18em; flex: none; }
-.collection-header a:hover, .channel-group a:hover strong {
+.collection-header a:hover {
   text-decoration: underline;
   text-underline-offset: .22em;
 }
 @media (max-width: 600px) {
   .collection-title { padding: 2.7rem 0 2.2rem; }
-  .collection-title svg { width: 4.6rem; }
-  .channel-group { display: block; }
-  .channel-group h2 { padding: 1.25rem .25rem 0; font-size: .84em; }
-  .channel-group a { padding: 1.15rem .25rem 1.35rem; }
-  .channel-group li:first-child a { padding-top: .5rem; }
 }
 
 .gear-group {
