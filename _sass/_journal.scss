@@ -5,14 +5,74 @@ body {
 }
 
 .about {
-  margin: 3rem auto;
-  max-width: 27rem;
-  text-align: center;
+  width: 100%;
+  max-width: 43rem;
+  margin: 5rem auto 2rem;
   font-family: sans-serif;
-  img { margin: auto; width: 15rem; max-height: 38vh; object-fit: contain; border-radius: .5rem; }
-  h1 { font-size: 1.6rem; margin: 1.8rem 0 1rem; letter-spacing: -.04em; }
-  p { line-height: 1.85; text-wrap: balance; }
-  p:last-child { color: #666; font-size: .94rem; }
+}
+.about-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+}
+.about h1 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.35;
+  letter-spacing: -.045em;
+}
+.about p {
+  margin: 1.2rem 0 .9rem;
+  line-height: 1.85;
+  letter-spacing: -.015em;
+}
+.about-mail, .about-desk span, .about-open {
+  font-size: .92rem;
+  text-decoration: underline;
+  text-decoration-color: #bac4cf;
+  text-underline-offset: .28em;
+}
+.about-desk { display: block; text-align: center; }
+.about-desk svg { display: block; width: 100%; margin: 0 auto .65rem; }
+.about-desk span { color: #526278; font-size: .85rem; }
+.about-travel {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+  border-top: 1px solid #dee4e9;
+  border-bottom: 1px solid #dee4e9;
+  margin-top: 3.5rem;
+  padding: 1.6rem .25rem;
+}
+.about-travel svg { width: 3.8rem; flex: none; }
+.about-travel strong {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -.035em;
+  background: linear-gradient(transparent 67%, #fff3a1 67%, #fff3a1 95%, transparent 95%);
+}
+.about-travel small {
+  display: block;
+  margin-top: .28rem;
+  color: #666;
+  font-size: .93rem;
+}
+.about-open { margin-left: auto; white-space: nowrap; }
+.about a:hover, .about a:hover span, .about a:focus-visible span { text-decoration-color: currentColor; }
+.about a:focus-visible { outline: 2px solid #182d4b; outline-offset: 5px; }
+@media (max-width: 680px) {
+  .about { max-width: 29rem; margin: 2.25rem auto 1rem; }
+  .about-intro { grid-template-columns: 1fr; gap: 1.7rem; text-align: center; }
+  .about h1 { font-size: 1.75rem; }
+  .about p { margin: 1rem auto .8rem; max-width: 24rem; text-wrap: balance; }
+  .about-desk svg { width: 11rem; margin-bottom: .25rem; }
+  .about-travel { gap: 1rem; margin-top: 2rem; padding: 1.3rem .15rem; }
+  .about-travel svg { width: 3.1rem; }
+  .about-travel small { font-size: .87rem; }
+}
+@media (max-width: 480px) {
+  .about-open { display: none; }
 }
 
 .photos {
