@@ -11,7 +11,7 @@
 ```md
 ---
 title: "글 제목"
-tags: [Docker, Infra]
+tags: [Infra]
 ---
 
 여기에 본문을 작성합니다.
