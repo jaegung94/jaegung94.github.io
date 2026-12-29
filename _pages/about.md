@@ -51,5 +51,12 @@ permalink: /about/
       <span class="about-open">채널 보기</span>
     </a>
     {% endif %}
+    {% if site.data.gear.size > 0 %}
+    <a class="about-gear" href="{{ '/gear/' | relative_url }}">
+      {% include gear-box.svg %}
+      <span><strong>내가 써 본 물건들</strong><small>신어 온 축구화와 써 온 휴대폰</small></span>
+      <span class="about-open">기록 보기</span>
+    </a>
+    {% endif %}
   </nav>
 </section>

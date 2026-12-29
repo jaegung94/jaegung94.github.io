@@ -1,0 +1,35 @@
+---
+layout: collection
+title: 내가 써 본 물건들
+description: 지금까지 신어 본 축구화와 써 온 휴대폰을 사용한 순서대로 기록합니다.
+permalink: /gear/
+---
+<div class="collection-title">
+  <h1>내가 써 본 <span>물건들</span></h1>
+</div>
+{% for group in site.data.gear %}
+  {% if group.records.size > 0 %}
+  <section class="gear-group">
+    <div class="gear-heading">
+      {% if group.icon == 'boots' %}
+        {% include gear-boots.svg %}
+      {% elsif group.icon == 'phone' %}
+        {% include gear-phone.svg %}
+      {% endif %}
+      <h2>{{ group.title | escape }}</h2>
+    </div>
+    <ol class="gear-timeline" role="list" aria-label="{{ group.title | escape }} 사용 순서">
+      {% for record in group.records %}
+      <li{% if record.current %} class="is-current"{% elsif record.uncertain %} class="is-uncertain"{% endif %}>
+        <div class="gear-label">
+          <strong>{{ record.name | escape }}</strong>
+          {% if record.model %}<span lang="en">{{ record.model | escape }}</span>{% endif %}
+          {% if record.current %}<em>현재 사용 중</em>{% endif %}
+        </div>
+        {% if record.note %}<p>{{ record.note | escape }}</p>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+{% endfor %}

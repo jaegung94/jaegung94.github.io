@@ -88,12 +88,12 @@ body {
   }
 }
 
-.channels {
+.collection-page {
   background: #fff;
   color: #182d4b;
   font: 16px/1.5 sans-serif;
 }
-.channels-header {
+.collection-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -104,23 +104,23 @@ body {
   min-height: 64px;
   border-bottom: 1px solid #dee4e9;
 }
-.channels-header a:first-child {
+.collection-header a:first-child {
   font-size: 1.2em;
   letter-spacing: -.03em;
   font-weight: 700;
 }
-.channels-header a:last-child { font-size: .88em; color: #566275; }
-.channels a:focus-visible { outline: 2px solid #4270ad; outline-offset: 4px; }
-.channels main { width: 90%; max-width: 43rem; margin-bottom: 5rem; }
-.channels-title { text-align: center; padding: 3.5rem 0 3rem; }
-.channels-title svg { width: 5.3rem; display: block; margin: 0 auto 1rem; }
-.channels h1 {
+.collection-header a:last-child { font-size: .88em; color: #566275; }
+.collection-page a:focus-visible { outline: 2px solid #4270ad; outline-offset: 4px; }
+.collection-page main { width: 90%; max-width: 43rem; margin-bottom: 5rem; }
+.collection-title { text-align: center; padding: 3.5rem 0 3rem; }
+.collection-title svg { width: 5.3rem; display: block; margin: 0 auto 1rem; }
+.collection-page h1 {
   margin: 0;
   font: 700 clamp(1.75rem, 4vw, 2.5rem)/1.35 serif;
   color: inherit;
   letter-spacing: -.055em;
 }
-.channels h1 span {
+.collection-page h1 span {
   line-height: inherit;
   background: linear-gradient(transparent 65%, #ffed78 65%, #ffed78 94%, transparent 94%);
 }
@@ -155,17 +155,89 @@ body {
   line-height: 1.65;
 }
 .channel-group svg { width: 1.18em; flex: none; }
-.channels-header a:hover, .channel-group a:hover strong {
+.collection-header a:hover, .channel-group a:hover strong {
   text-decoration: underline;
   text-underline-offset: .22em;
 }
 @media (max-width: 600px) {
-  .channels-title { padding: 2.7rem 0 2.2rem; }
-  .channels-title svg { width: 4.6rem; }
+  .collection-title { padding: 2.7rem 0 2.2rem; }
+  .collection-title svg { width: 4.6rem; }
   .channel-group { display: block; }
   .channel-group h2 { padding: 1.25rem .25rem 0; font-size: .84em; }
   .channel-group a { padding: 1.15rem .25rem 1.35rem; }
   .channel-group li:first-child a { padding-top: .5rem; }
+}
+
+.gear-group {
+  display: grid;
+  grid-template-columns: 30% minmax(0, 1fr);
+  align-items: start;
+  padding: 2.25rem 0;
+  border-top: 1px solid #dee4e9;
+}
+.gear-group:last-child { border-bottom: 1px solid #dee4e9; }
+.gear-heading { width: 8rem; text-align: center; }
+.gear-heading svg { display: block; width: 100%; }
+.gear-heading h2 {
+  font-size: 1.05em;
+  letter-spacing: -.035em;
+  margin: .7rem 0 0;
+  color: inherit;
+}
+.gear-timeline { margin: 0; padding: 0; list-style: none; }
+.gear-timeline li { position: relative; padding-left: 1.85rem; }
+.gear-timeline li:not(:last-child) { padding-bottom: 1.55rem; }
+.gear-timeline li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  width: 1px;
+  top: .85em;
+  height: 100%;
+  background: #c3cdd9;
+}
+.gear-timeline li::after {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  top: .85em;
+  left: 0;
+  transform: translateY(-50%);
+  width: 13px;
+  height: 13px;
+  border: 1.6px solid #64758b;
+  border-radius: 50%;
+  background: #fff;
+}
+.gear-timeline .is-uncertain::after { border-style: dashed; }
+.gear-timeline .is-current::after { background: #ffed78; border-color: #182d4b; }
+.gear-label { display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem .75rem; }
+.gear-label strong {
+  font-size: 1.12em;
+  letter-spacing: -.025em;
+}
+.gear-label span, .gear-timeline p {
+  color: #566275;
+  font-size: .9em;
+}
+.gear-timeline p { margin: .18rem 0 0; }
+.gear-label em {
+  font-size: .8em;
+  font-weight: 600;
+  font-style: normal;
+  white-space: nowrap;
+  padding: 0 .12em;
+  background: linear-gradient(transparent 55%, #fff19a 55%, #fff19a 95%, transparent 95%);
+}
+@media (max-width: 600px) {
+  .gear-group { display: block; padding: 1.5rem .2rem 2rem; }
+  .gear-heading { width: auto; display: flex; align-items: center; gap: .8rem; margin-bottom: 1.3rem; }
+  .gear-heading svg { width: 4.5rem; }
+  .gear-heading h2 { margin: 0; font-size: 1.15em; }
+  .gear-timeline { margin-left: .65rem; }
+  .gear-timeline li:not(:last-child) { padding-bottom: 1.35rem; }
+  .gear-label { gap: .08rem .55rem; }
+  .gear-label span { order: 1; flex-basis: 100%; }
 }
 
 .photos {
