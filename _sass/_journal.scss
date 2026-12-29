@@ -36,23 +36,25 @@ body {
 .about-desk { display: block; text-align: center; }
 .about-desk svg { display: block; width: 100%; margin: 0 auto .65rem; }
 .about-desk span { color: #526278; font-size: .85rem; }
-.about-travel {
+.about-links {
+  border-top: 1px solid #dee4e9;
+  margin-top: 3.5rem;
+}
+.about-links a {
   display: flex;
   align-items: center;
   gap: 1.35rem;
-  border-top: 1px solid #dee4e9;
   border-bottom: 1px solid #dee4e9;
-  margin-top: 3.5rem;
   padding: 1.6rem .25rem;
 }
-.about-travel svg { width: 3.8rem; flex: none; }
-.about-travel strong {
+.about-links svg { width: 3.8rem; flex: none; }
+.about-links strong {
   font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: -.035em;
   background: linear-gradient(transparent 67%, #fff3a1 67%, #fff3a1 95%, transparent 95%);
 }
-.about-travel small {
+.about-links small {
   display: block;
   margin-top: .28rem;
   color: #666;
@@ -67,12 +69,103 @@ body {
   .about h1 { font-size: 1.75rem; }
   .about p { margin: 1rem auto .8rem; max-width: 24rem; text-wrap: balance; }
   .about-desk svg { width: 11rem; margin-bottom: .25rem; }
-  .about-travel { gap: 1rem; margin-top: 2rem; padding: 1.3rem .15rem; }
-  .about-travel svg { width: 3.1rem; }
-  .about-travel small { font-size: .87rem; }
+  .about-links { margin-top: 2rem; }
+  .about-links a { gap: 1rem; padding: 1.3rem .15rem; }
+  .about-links svg { width: 3.1rem; }
+  .about-links small { font-size: .87rem; }
 }
 @media (max-width: 480px) {
   .about-open { display: none; }
+  .about-links a::after {
+    content: "";
+    width: .5rem;
+    height: .5rem;
+    flex: none;
+    margin: 0 .35rem 0 auto;
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    transform: rotate(45deg);
+  }
+}
+
+.channels {
+  background: #fff;
+  color: #182d4b;
+  font: 16px/1.5 sans-serif;
+}
+.channels-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  margin: auto;
+  width: 90%;
+  max-width: 800px;
+  min-height: 64px;
+  border-bottom: 1px solid #dee4e9;
+}
+.channels-header a:first-child {
+  font-size: 1.2em;
+  letter-spacing: -.03em;
+  font-weight: 700;
+}
+.channels-header a:last-child { font-size: .88em; color: #566275; }
+.channels a:focus-visible { outline: 2px solid #4270ad; outline-offset: 4px; }
+.channels main { width: 90%; max-width: 43rem; margin-bottom: 5rem; }
+.channels-title { text-align: center; padding: 3.5rem 0 3rem; }
+.channels-title svg { width: 5.3rem; display: block; margin: 0 auto 1rem; }
+.channels h1 {
+  margin: 0;
+  font: 700 clamp(1.75rem, 4vw, 2.5rem)/1.35 serif;
+  color: inherit;
+  letter-spacing: -.055em;
+}
+.channels h1 span {
+  line-height: inherit;
+  background: linear-gradient(transparent 65%, #ffed78 65%, #ffed78 94%, transparent 94%);
+}
+.channel-group {
+  display: grid;
+  grid-template-columns: 24% minmax(0, 1fr);
+  border-top: 1px solid #dee4e9;
+}
+.channel-group:last-child { border-bottom: 1px solid #dee4e9; }
+.channel-group h2 {
+  color: #566275;
+  margin: 0;
+  font-size: .92em;
+  line-height: 1.8;
+  padding: 1.7rem .25rem;
+}
+.channel-group ul { list-style: none; padding: 0; margin: 0; }
+.channel-group li + li { border-top: 1px solid #e9edf1; }
+.channel-group a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.7rem .25rem;
+}
+.channel-group strong { font-size: 1.16em; letter-spacing: -.035em; }
+.channel-group small {
+  display: block;
+  margin-top: .35rem;
+  color: #566275;
+  font-size: .92em;
+  line-height: 1.65;
+}
+.channel-group svg { width: 1.18em; flex: none; }
+.channels-header a:hover, .channel-group a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+@media (max-width: 600px) {
+  .channels-title { padding: 2.7rem 0 2.2rem; }
+  .channels-title svg { width: 4.6rem; }
+  .channel-group { display: block; }
+  .channel-group h2 { padding: 1.25rem .25rem 0; font-size: .84em; }
+  .channel-group a { padding: 1.15rem .25rem 1.35rem; }
+  .channel-group li:first-child a { padding-top: .5rem; }
 }
 
 .photos {

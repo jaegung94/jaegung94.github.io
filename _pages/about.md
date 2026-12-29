@@ -32,15 +32,24 @@ permalink: /about/
       <span>내 책상 보기</span>
     </a>
   </div>
-  <a class="about-travel" href="/travel-map.html">
-    <svg viewBox="0 0 68 62" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
-      <path d="m5 24 19-6 19 6 19-6v32l-19 6-19-6-19 6z" fill="white"/>
-      <path d="M24 18v32m19-26v32" opacity=".55"/>
-      <path d="M12 45q6-13 18-5 8 6 16 0l9-6" stroke-dasharray="2 4"/>
-      <path d="M44 33c-3-4-11-12-11-19a11 11 0 1 1 22 0c0 7-8 15-11 19Z" fill="#ffed78"/>
-      <circle cx="44" cy="14" r="4" fill="white"/>
-    </svg>
-    <span><strong>내가 가본 우리나라</strong><small>다녀온 곳을 하나씩 표시하는 여행 지도</small></span>
-    <span class="about-open">지도 보기</span>
-  </a>
+  <nav class="about-links" aria-label="여행과 관심사">
+    <a class="about-travel" href="/travel-map.html">
+      <svg viewBox="0 0 68 62" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <path d="m5 24 19-6 19 6 19-6v32l-19 6-19-6-19 6z" fill="white"/>
+        <path d="M24 18v32m19-26v32" opacity=".55"/>
+        <path d="M12 45q6-13 18-5 8 6 16 0l9-6" stroke-dasharray="2 4"/>
+        <path d="M44 33c-3-4-11-12-11-19a11 11 0 1 1 22 0c0 7-8 15-11 19Z" fill="#ffed78"/>
+        <circle cx="44" cy="14" r="4" fill="white"/>
+      </svg>
+      <span><strong>내가 가본 우리나라</strong><small>다녀온 곳을 하나씩 표시하는 여행 지도</small></span>
+      <span class="about-open">지도 보기</span>
+    </a>
+    {% if site.data.youtube.size > 0 %}
+    <a class="about-youtube" href="{{ '/youtube/' | relative_url }}">
+      {% include channel-tv.svg %}
+      <span><strong>즐겨 보는 유튜브</strong><small>경제와 투자, 창업자 인터뷰</small></span>
+      <span class="about-open">채널 보기</span>
+    </a>
+    {% endif %}
+  </nav>
 </section>

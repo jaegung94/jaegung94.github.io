@@ -25,8 +25,16 @@ tags: [Infra]
 
 - 글에 넣을 이미지는 [assets/images](https://github.com/jaegung94/jaegung94.github.io/upload/main/assets/images)에 올리고 본문에 `![사진 설명](/assets/images/desk.jpg)`로 넣습니다.
 - [사진](https://jaegung94.github.io/photo/)에 올릴 파일은 [assets/photos](assets/photos)에 추가합니다. 파일명에서 확장자를 뺀 부분이 설명으로 표시됩니다.
-- [소개 글과 책상·지도 링크](_pages/about.md)를 함께 수정할 수 있습니다.
+- [소개 글과 책상·지도·유튜브 링크](_pages/about.md)를 함께 수정할 수 있습니다.
 - 소개 페이지의 [내가 가본 우리나라](travel-map.html)는 공개용 여행 지도입니다. 편집기에서 방문한 곳을 누르고 **공개용 지도 저장**으로 받은 `travel-map.html`을 이 저장소 최상위에 같은 이름으로 교체합니다. 소개 링크는 그대로 유지됩니다. 저장한 파일은 편집기의 **기록 불러오기**로 다시 열 수 있습니다.
+
+## 즐겨 보는 유튜브
+
+[채널 목록](_data/youtube.yml)을 수정하면 [즐겨 보는 유튜브](https://jaegung94.github.io/youtube/)에 위에서부터 순서대로 표시됩니다.
+
+- 같은 주제에 채널을 추가하려면 해당 `channels` 아래의 `name`, `url`, `note` 세 줄을 복사합니다.
+- `name`에 채널 이름을 적고 `url`에 유튜브 채널 주소를 붙여 넣습니다. 짧은 설명을 담는 `note`는 생략할 수 있습니다.
+- 새 주제는 `- topic`으로 시작하는 묶음을 복사해서 추가합니다.
 
 [GitHub Pages 글 작성 안내](https://docs.github.com/ko/pages/setting-up-a-github-pages-site-with-jekyll/adding-content-to-your-github-pages-site-using-jekyll)
 
