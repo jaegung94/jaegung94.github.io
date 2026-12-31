@@ -113,7 +113,7 @@ img { height: auto; }
 .all-posts { gap: .5rem; font-size: .85rem; font-weight: 600; min-height: 2.45rem; }
 .all-posts .arrow { width: 1.3rem; height: 1.3rem; padding: .19rem; background: var(--lime); color: var(--black); border-radius: .28rem; }
 .all-posts:hover .arrow { transform: translate(2px, -2px); }
-.page-title, .collection-title h1, .post-title {
+.page-title, .post-title {
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 750;
   letter-spacing: -.052em;
@@ -165,8 +165,8 @@ a.tag:hover, .pager a:hover, .back:hover { text-decoration: underline; text-unde
 /* Articles */
 .reading-width { width: min(100%, 46rem); margin: 0 auto; }
 .back { display: inline-block; padding-block: .55rem; color: var(--muted); font-weight: 600; font-size: .91rem; }
-.post-head, .collection { padding-top: clamp(.8rem, 3vw, 2rem); }
-.post-title, .collection-title h1 { margin-block: 1.25rem; }
+.post-head { padding-top: clamp(.8rem, 3vw, 2rem); }
+.post-title { margin-block: 1.25rem; }
 .post-meta { color: var(--muted); gap: .3rem 1rem; }
 .post-meta .tag { color: var(--ink); }
 .prose {
@@ -226,7 +226,7 @@ a.tag:hover, .pager a:hover, .back:hover { text-decoration: underline; text-unde
 .viewer button { width: 2.75rem; height: 2.75rem; flex: none; font-size: 1.4rem; }
 .viewer button:hover, .viewer button:focus-visible { color: var(--lime); }
 
-/* About and gear history */
+/* About */
 .about h1 span { color: var(--focus); }
 .about p { max-width: 32em; line-height: 1.85; font-size: 1.08rem; text-wrap: pretty; }
 .mail { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem 0; margin-top: 1.1rem; font-weight: 600; }
@@ -235,22 +235,6 @@ a.tag:hover, .pager a:hover, .back:hover { text-decoration: underline; text-unde
 .directory a { display: grid; grid-template-columns: 11rem 1fr auto; align-items: center; gap: 1rem; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
 .directory strong { width: fit-content; font-size: 1.09rem; letter-spacing: -.035em; }
 .directory span { color: var(--muted); font-size: .94rem; }
-.gear-group { display: grid; grid-template-columns: 9rem 1fr; gap: 2rem; padding: 2.25rem 0; border-top: 1px solid var(--line); }
-.gear-heading svg { width: 6rem; margin-bottom: .8rem; }
-.gear-heading h2 { font-size: 1.25rem; }
-.gear-heading [fill="white"] { fill: var(--paper); }
-.gear-heading [fill="#d8dfda"] { fill: var(--surface); }
-.gear-timeline { margin: 0; padding: 0; list-style: none; }
-.gear-timeline li { position: relative; padding-left: 1.75rem; }
-.gear-timeline li:not(:last-child) { padding-bottom: 1.45rem; }
-.gear-timeline li:not(:last-child)::before { content: ""; position: absolute; top: .8rem; left: .35rem; height: 100%; width: 1px; background: var(--line); }
-.gear-timeline li::after { content: ""; position: absolute; top: .48rem; left: 0; width: .75rem; height: .75rem; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--muted); }
-.gear-timeline .is-current::after { background: var(--lime); border-color: var(--black); }
-.gear-timeline .is-uncertain::after { border-style: dashed; }
-.gear-label { display: flex; gap: .25rem .72rem; align-items: baseline; flex-wrap: wrap; }
-.gear-label strong { font-size: 1.08rem; }
-.gear-label span, .gear-timeline p { font-size: .92rem; color: var(--muted); }
-.gear-label em { font-size: .75rem; color: var(--black); background: var(--lime); font-style: normal; font-weight: 600; padding: .08rem .4rem; border-radius: .2rem; }
 
 @media (max-width: 46rem) {
   .entry { grid-template-columns: minmax(0,1fr) 1.2rem; gap: .6rem 1.2rem; padding-block: 1.3rem; }
@@ -261,9 +245,6 @@ a.tag:hover, .pager a:hover, .back:hover { text-decoration: underline; text-unde
   .directory a { grid-template-columns: 1fr auto; gap: .28rem 1rem; padding-block: 1.26rem; }
   .directory .arrow { grid-area: 1 / 2 / 3 / 3; }
   .directory span { font-size: .89rem; }
-  .gear-group { grid-template-columns: 1fr; gap: 1.4rem; padding-block: 1.75rem; }
-  .gear-heading { display: flex; align-items: center; gap: .75rem; }
-  .gear-heading svg { width: 3.8rem; margin: 0; }
 }
 @media (max-width: 37.5rem) {
   .masthead { flex-wrap: wrap; padding-block: .8rem 1.15rem; }

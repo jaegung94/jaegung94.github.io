@@ -3,7 +3,6 @@
   <nav aria-label="사이트 메뉴">
     {% assign section = page.url | split: '/' | slice: 1 | first %}
     {% if page.layout == 'home' and page.url != '/' %}{% assign section = 'posts' %}{% endif %}
-    {% if page.layout == 'collection' %}{% assign section = 'about' %}{% endif %}
     {% for item in site.data.navigation %}
       <a href="{{ item.path | relative_url }}"{% if section == item.key %} aria-current="page"{% endif %}>{{ item.title }}</a>
     {% endfor %}

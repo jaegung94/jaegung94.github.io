@@ -29,18 +29,7 @@ tags: [Infra]
 
 - 글에 넣을 이미지는 [assets/images](https://github.com/jaegung94/jaegung94.github.io/upload/main/assets/images)에 올리고 본문에 `![사진 설명](/assets/images/desk.jpg)`로 넣습니다.
 - [사진 페이지](https://jaegung94.github.io/photo/)는 메뉴에서 숨겼지만 주소로 직접 열 수 있습니다. 사진은 [assets/photos](assets/photos)에 추가합니다. 파일명에서 확장자를 뺀 부분이 설명이 되고 밑줄은 띄어쓰기로 바뀝니다. 예를 들어 `서울의_겨울.jpg`는 ‘서울의 겨울’로 표시됩니다. 사진을 누르면 크게 볼 수 있습니다.
-- [소개 글과 책상·지도·물건 기록 링크](_pages/about.html)를 함께 수정할 수 있습니다.
-- 소개 페이지의 [내가 가본 우리나라](travel-map.html)는 공개용 여행 지도입니다. 편집기에서 방문한 곳을 누르고 **공개용 지도 저장**으로 받은 `travel-map.html`을 이 저장소 최상위에 같은 이름으로 교체합니다. 소개 링크는 그대로 유지됩니다. 저장한 파일은 편집기의 **기록 불러오기**로 다시 열 수 있습니다.
-
-## 내가 써 본 물건들
-
-[물건 기록 편집](https://github.com/jaegung94/jaegung94.github.io/edit/main/_data/gear.yml)에서 종류별로 사용한 순서대로 적습니다. 저장하면 [내가 써 본 물건들](https://jaegung94.github.io/gear/)에 반영됩니다.
-
-- 해당 종류의 `records` 맨 아래에 `- name: 제품명`을 추가합니다. 예전에 쓴 제품을 다시 쓰면 새 줄에 한 번 더 적습니다.
-- 영문 모델명은 `model`, 기억나는 시기나 짧은 메모는 `note`에 적습니다. 둘 다 생략할 수 있습니다.
-- 사용 중인 물건에만 `current: true`를 붙입니다. 다른 제품으로 바꾸면 이전 기록의 표시를 지웁니다.
-- 모델명이 확실하지 않으면 `uncertain: true`와 함께 메모를 남깁니다. 타임라인에서는 점선으로 표시됩니다.
-- 새 종류를 추가할 때는 `- title`부터 시작하는 묶음을 복사합니다. 그림이 필요 없으면 `icon` 줄을 지웁니다.
+- [소개 페이지](_pages/about.html)에서 자기소개와 내 책상 링크를 수정할 수 있습니다.
 
 ## 화면 구성
 
