@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ko">
   {% include head.html %}
-  <body>
-    <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <body{% if page.url == '/' %} class="exhibit"{% endif %}>
+    <a class="skip" href="{% if page.url == '/' %}#latest{% else %}#main{% endif %}">본문으로 건너뛰기</a>
     {% include navigation.html %}
     <main id="main" tabindex="-1">{{ content }}</main>
     {% include footer.html %}

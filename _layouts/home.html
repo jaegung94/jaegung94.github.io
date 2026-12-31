@@ -2,8 +2,8 @@
 layout: default
 ---
 {% if page.url == '/' %}
-  <img class="cover" src="{{ page.image | relative_url }}" width="2172" height="724" alt="" fetchpriority="high">
-  <div class="section-head">
+  {% include installation.html %}
+  <div class="section-head" id="latest" tabindex="-1">
     <h1>최근 글</h1>
     <a class="all-posts" href="{{ '/posts/' | relative_url }}">전체 글 {% include arrow.svg %}</a>
   </div>
