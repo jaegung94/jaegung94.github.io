@@ -1,5 +1,4 @@
 - {title: 글, key: posts, path: /posts/}
 - {title: 태그, key: tags, path: /tags/}
 - {title: 책상, key: desk, path: /desk/}
-- {title: 사진, key: photo, path: /photo/}
 - {title: 소개, key: about, path: /about/}

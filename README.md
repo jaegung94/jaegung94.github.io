@@ -28,7 +28,7 @@ tags: [Infra]
 ## 사진과 소개
 
 - 글에 넣을 이미지는 [assets/images](https://github.com/jaegung94/jaegung94.github.io/upload/main/assets/images)에 올리고 본문에 `![사진 설명](/assets/images/desk.jpg)`로 넣습니다.
-- [사진](https://jaegung94.github.io/photo/)에 올릴 파일은 [assets/photos](assets/photos)에 추가합니다. 파일명에서 확장자를 뺀 부분이 설명이 되고 밑줄은 띄어쓰기로 바뀝니다. 예를 들어 `서울의_겨울.jpg`는 ‘서울의 겨울’로 표시됩니다. 사진을 누르면 크게 볼 수 있습니다.
+- [사진 페이지](https://jaegung94.github.io/photo/)는 메뉴에서 숨겼지만 주소로 직접 열 수 있습니다. 사진은 [assets/photos](assets/photos)에 추가합니다. 파일명에서 확장자를 뺀 부분이 설명이 되고 밑줄은 띄어쓰기로 바뀝니다. 예를 들어 `서울의_겨울.jpg`는 ‘서울의 겨울’로 표시됩니다. 사진을 누르면 크게 볼 수 있습니다.
 - [소개 글과 책상·지도·물건 기록 링크](_pages/about.html)를 함께 수정할 수 있습니다.
 - 소개 페이지의 [내가 가본 우리나라](travel-map.html)는 공개용 여행 지도입니다. 편집기에서 방문한 곳을 누르고 **공개용 지도 저장**으로 받은 `travel-map.html`을 이 저장소 최상위에 같은 이름으로 교체합니다. 소개 링크는 그대로 유지됩니다. 저장한 파일은 편집기의 **기록 불러오기**로 다시 열 수 있습니다.
 
@@ -44,7 +44,7 @@ tags: [Infra]
 
 ## 화면 구성
 
-[다섯 메뉴](_data/navigation.yml)와 [레이아웃](_layouts)을 Jekyll로 조합합니다. 글과 사진을 추가할 때는 디자인 파일을 수정할 필요가 없습니다.
+[사이트 메뉴](_data/navigation.yml)와 [레이아웃](_layouts)을 Jekyll로 조합합니다. 글과 사진을 추가할 때는 디자인 파일을 수정할 필요가 없습니다.
 
 - 첫 화면은 [데이터센터 사진](assets/images/aisle-94.jpg) 위에 [캔버스](assets/js/installation.js)로 94개 고리를 그립니다. [index.html](index.html)의 `image`로 배경을 지정합니다.
 - 화살표 버튼이나 좌우 스와이프로 궤도, 파동, 구체를 바꿉니다. 운영체제에서 동작 줄이기를 켜 두면 정지 상태로 시작합니다.
