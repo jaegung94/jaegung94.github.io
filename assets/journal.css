@@ -314,7 +314,15 @@ a.tag:hover, .pager a:hover, .back:hover { text-decoration: underline; text-unde
   text-shadow: 0 1px 5px #000;
 }
 .piece { display: flex; align-items: center; min-height: 2.75rem; gap: .35rem; }
-.position, .count { font: .84rem/1 var(--mono); letter-spacing: .025em; }
+.piece .position, .piece .count {
+  font-family: inherit;
+  font-size: .84rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: .025em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "zero" 0;
+}
 .count { color: var(--silver); white-space: pre; }
 .piece-name { margin-left: .65rem; font-weight: 600; }
 .descend, .playback { display: flex; align-items: center; }
