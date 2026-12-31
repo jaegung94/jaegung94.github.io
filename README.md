@@ -2,6 +2,8 @@
 
 [**새 글 쓰기**](https://github.com/jaegung94/jaegung94.github.io/new/main/_posts?value=---%0Atitle%3A%20%22%EA%B8%80%20%EC%A0%9C%EB%AA%A9%22%0Atags%3A%20%5BDocker%2C%20Infra%5D%0A---%0A%0A%EC%97%AC%EA%B8%B0%EC%97%90%20%EB%B3%B8%EB%AC%B8%EC%9D%84%20%EC%9E%91%EC%84%B1%ED%95%A9%EB%8B%88%EB%8B%A4.%0A) · [글 수정](_posts) · [사진 올리기](https://github.com/jaegung94/jaegung94.github.io/upload/main/assets/photos) · [배포 확인](https://github.com/jaegung94/jaegung94.github.io/actions)
 
+첫 화면에 최근 글 다섯 편을 보여 줍니다. [글](_pages/posts.html)에서는 전체 목록을, [태그](_pages/tags.html)에서는 선택한 주제의 글을 볼 수 있습니다. [책상](_layouts/desk.html)은 직접 돌려 보는 3D 작업 공간입니다.
+
 ## 웹에서 글 쓰기
 
 1. **새 글 쓰기**를 누르고 파일명을 `2026-12-28-docker-network.md`처럼 입력합니다. 날짜는 작성일로, 뒤의 이름은 글마다 다르게 정합니다.
@@ -17,6 +19,8 @@ tags: [Infra]
 여기에 본문을 작성합니다.
 ```
 
+첫 문단이나 첫 소제목이 목록에서 제목 아래에 보입니다. 따로 소개하고 싶으면 제목 아래에 `description: "한 줄 소개"`를 추가합니다. 태그는 여러 개를 적거나 생략할 수 있습니다.
+
 기존 글은 [\_posts](_posts)에서 파일을 열고 연필 아이콘을 누르면 수정할 수 있습니다. 예시 글의 주소는 `/posts/docker-network/`입니다. 제목만 바꾸면 주소가 유지됩니다.
 
 **이 저장소는 공개되어 있습니다.** 커밋한 글과 사진은 사이트에 표시되지 않아도 GitHub에서 볼 수 있습니다. 비공개 초안이나 민감한 정보는 올리지 마세요.
@@ -24,8 +28,8 @@ tags: [Infra]
 ## 사진과 소개
 
 - 글에 넣을 이미지는 [assets/images](https://github.com/jaegung94/jaegung94.github.io/upload/main/assets/images)에 올리고 본문에 `![사진 설명](/assets/images/desk.jpg)`로 넣습니다.
-- [사진](https://jaegung94.github.io/photo/)에 올릴 파일은 [assets/photos](assets/photos)에 추가합니다. 파일명에서 확장자를 뺀 부분이 설명으로 표시됩니다.
-- [소개 글과 책상·지도·물건 기록 링크](_pages/about.md)를 함께 수정할 수 있습니다.
+- [사진](https://jaegung94.github.io/photo/)에 올릴 파일은 [assets/photos](assets/photos)에 추가합니다. 파일명에서 확장자를 뺀 부분이 설명이 되고 밑줄은 띄어쓰기로 바뀝니다. 예를 들어 `서울의_겨울.jpg`는 ‘서울의 겨울’로 표시됩니다. 사진을 누르면 크게 볼 수 있습니다.
+- [소개 글과 책상·지도·물건 기록 링크](_pages/about.html)를 함께 수정할 수 있습니다.
 - 소개 페이지의 [내가 가본 우리나라](travel-map.html)는 공개용 여행 지도입니다. 편집기에서 방문한 곳을 누르고 **공개용 지도 저장**으로 받은 `travel-map.html`을 이 저장소 최상위에 같은 이름으로 교체합니다. 소개 링크는 그대로 유지됩니다. 저장한 파일은 편집기의 **기록 불러오기**로 다시 열 수 있습니다.
 
 ## 내가 써 본 물건들
@@ -38,7 +42,13 @@ tags: [Infra]
 - 모델명이 확실하지 않으면 `uncertain: true`와 함께 메모를 남깁니다. 타임라인에서는 점선으로 표시됩니다.
 - 새 종류를 추가할 때는 `- title`부터 시작하는 묶음을 복사합니다. 그림이 필요 없으면 `icon` 줄을 지웁니다.
 
-[GitHub Pages 글 작성 안내](https://docs.github.com/ko/pages/setting-up-a-github-pages-site-with-jekyll/adding-content-to-your-github-pages-site-using-jekyll)
+## 화면 구성
+
+[다섯 메뉴](_data/navigation.yml)와 [레이아웃](_layouts)을 Jekyll로 조합합니다. 글과 사진을 추가할 때는 디자인 파일을 수정할 필요가 없습니다.
+
+- 첫 화면의 [표지](assets/images/journal-94.jpg)는 [index.html](index.html)의 `image`로 지정합니다. 가로세로 비율은 3대 1입니다.
+- [로고](_includes/wordmark.svg)와 [색상 및 활자](assets/journal.css)를 직접 관리합니다. 처음에는 기기의 화면 모드를 따르고, 상단 버튼에서 선택한 모드는 브라우저에 저장합니다.
+- 로컬에서 확인하려면 Ruby와 Bundler가 설치된 환경에서 `bundle install`을 한 번 실행하고 `bundle exec jekyll serve`로 시작합니다.
 
 ## 저작권
 

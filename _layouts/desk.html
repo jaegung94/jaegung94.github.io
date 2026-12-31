@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#fff">
+  {% include theme.html %}
   {% seo %}
   <link rel="icon" href="{{ '/assets/mark.svg' | relative_url }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ '/assets/desk/palette.css' | relative_url }}">
@@ -13,6 +13,7 @@
   <script defer src="{{ '/assets/desk/desk.js' | relative_url }}"></script>
 </head>
 <body class="desk-page">
+  <h1 class="desk-title">{{ page.title | escape }}</h1>
   <header aria-label="jaegung94의 책상">
     <button class="desk-back" type="button" title="이전 화면으로 돌아가기">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>

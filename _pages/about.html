@@ -1,0 +1,29 @@
+---
+layout: default
+title: 소개
+permalink: /about/
+---
+<section class="reading-width about">
+  <h1 class="page-title">안녕하세요,<br>jaegung94입니다<span>.</span></h1>
+  <p>저는 직접 구축하고 테스트하는 것들을 좋아하며 새로운 기술과 기기를 써보는 것이 재미있는 사람입니다.</p>
+  <a class="mail" href="mailto:jaegung94@gmail.com">jaegung94@gmail.com {% include arrow.svg %}</a>
+  <nav class="directory" aria-label="개인 기록">
+    <a href="{{ '/desk/' | relative_url }}">
+      <strong>내 책상</strong>
+      <span>지금 쓰는 기기와 작업 공간</span>
+      {% include arrow.svg %}
+    </a>
+    <a href="{{ '/travel-map.html' | relative_url }}">
+      <strong>내가 가본 우리나라</strong>
+      <span>다녀온 곳을 하나씩 표시하는 여행 지도</span>
+      {% include arrow.svg %}
+    </a>
+    {% if site.data.gear.size > 0 %}
+      <a href="{{ '/gear/' | relative_url }}">
+        <strong>내가 써 본 물건들</strong>
+        <span>신어 온 축구화와 써 온 휴대폰</span>
+        {% include arrow.svg %}
+      </a>
+    {% endif %}
+  </nav>
+</section>

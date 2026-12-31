@@ -112,3 +112,5 @@ svg{width:1.24rem;height:1.24rem;fill:none;stroke:currentColor;stroke-width:1.62
   .settings>.icon,.settings .views{width:2.4rem}
   .desk-back{gap:.32rem}
 }
+
+.desk-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

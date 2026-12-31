@@ -1,0 +1,15 @@
+<article class="entry" data-tags="{{ post.tags | jsonify | escape }}">
+  <div class="entry-copy">
+    <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+    {% assign intro = post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 94 %}
+    {% if intro != '' and intro != post.title %}<p>{{ intro | escape }}</p>{% endif %}
+  </div>
+  <div class="entry-meta">
+    {% if post.sticky %}<strong>고정</strong>{% endif %}
+    {% for tag in post.tags %}
+      <a class="tag" href="{{ '/tags/' | relative_url }}?tag={{ tag | url_encode }}">{{ tag | escape }}</a>
+    {% endfor %}
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+  </div>
+  {% include arrow.svg %}
+</article>

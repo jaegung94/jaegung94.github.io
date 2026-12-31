@@ -23,7 +23,8 @@ function initDesk(model, exitDesk) {
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let selected=0, hover=0, activeCorner=0;
   let width=0,height=0,baseScale=1,currentView,camera,animation;
-  let frameId=0,finalFrame,night=0,dark=false,lightChange;
+  let dark=document.documentElement.dataset.theme==='night';
+  let frameId=0,finalFrame,night=Number(dark),lightChange;
   const renderer=Studio.renderer(canvas,model,requestRender);
   const poses=[
     [[-18,35],[30,31],[0,28],[0,88],[153,31]],
@@ -189,7 +190,6 @@ function initDesk(model, exitDesk) {
   function setDark(value) {
     dark=value;
     document.documentElement.dataset.theme=dark?'night':'day';
-    $('meta[name=theme-color]').content=dark?'#182d4b':'#fff';
     light.setAttribute('aria-pressed',String(dark));
     light.title=dark?'조명 끄기':'조명 켜기';
     if(reduced.matches) night=Number(dark);
@@ -332,8 +332,8 @@ function initDesk(model, exitDesk) {
   resize();
   return {
     enter() {
-      document.documentElement.dataset.theme=dark?'night':'day';
-      $('meta[name=theme-color]').content=dark?'#182d4b':'#fff';
+      light.setAttribute('aria-pressed',String(dark));
+      light.title=dark?'조명 끄기':'조명 켜기';
       resize();
       requestRender();
     },

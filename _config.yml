@@ -14,9 +14,6 @@ kramdown:
   hard_wrap: false
 include: [_pages]
 exclude: [README.md, Gemfile, Gemfile.lock, vendor]
-sass:
-  sass_dir: _sass
-  style: compressed
 plugins:
   - jekyll-feed
   - jekyll-paginate

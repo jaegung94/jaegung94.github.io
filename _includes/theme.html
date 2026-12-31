@@ -1,0 +1,23 @@
+<script>
+  (() => {
+    const system = matchMedia('(prefers-color-scheme: dark)');
+    const root = document.documentElement;
+    let preference;
+    try { preference = localStorage.getItem('journal-theme'); } catch {}
+    function apply() {
+      root.dataset.theme = preference || (system.matches ? 'night' : 'day');
+    }
+    apply();
+    document.addEventListener('DOMContentLoaded', () => {
+      const button = document.getElementById('switch-mode');
+      if (!button) return;
+      system.addEventListener('change', apply);
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        preference = root.dataset.theme === 'night' ? 'day' : 'night';
+        apply();
+        try { localStorage.setItem('journal-theme', preference); } catch {}
+      });
+    });
+  })();
+</script>

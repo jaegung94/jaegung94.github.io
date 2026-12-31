@@ -1,25 +1,25 @@
 :root {
-  --white:#fff;
-  --black:#000;
-  --gray:#666;
-  --navy:#182d4b;
+  --white:#f7faf6;
+  --black:#10140e;
+  --gray:#5d655e;
+  --lime:#a2f938;
   --paper:var(--white);
   --ink:var(--black);
   --muted:var(--gray);
-  --accent:var(--navy);
+  --accent:var(--ink);
   --line:color-mix(in srgb,var(--gray) 22%,transparent);
   --border:color-mix(in srgb,var(--gray) 44%,transparent);
   --soft:color-mix(in srgb,var(--gray) 8%,transparent);
   color-scheme:light;
-  accent-color:var(--navy);
+  accent-color:var(--accent);
 }
 :root[data-theme=night] {
   color-scheme:dark;
-  --paper:var(--navy);
+  --paper:var(--black);
   --ink:var(--white);
-  --muted:color-mix(in srgb,var(--white) 74%,transparent);
-  --accent:var(--white);
+  --muted:#d8dfda;
+  --accent:var(--lime);
   --line:color-mix(in srgb,var(--white) 20%,transparent);
 }
-::selection{background:var(--navy);color:var(--white)}
+::selection{background:var(--lime);color:var(--black)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}

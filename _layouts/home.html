@@ -1,8 +1,30 @@
 ---
 layout: default
 ---
-<ul>
-  {% for post in site.posts %}
-    <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+{% if page.url == '/' %}
+  <img class="cover" src="{{ page.image | relative_url }}" width="2172" height="724" alt="" fetchpriority="high">
+  <div class="section-head">
+    <h1>최근 글</h1>
+    <a class="all-posts" href="{{ '/posts/' | relative_url }}">전체 글 {% include arrow.svg %}</a>
+  </div>
+{% else %}
+  <h1 class="page-title">글 <span class="total">{{ site.posts.size }}</span></h1>
+{% endif %}
+<section class="entries" aria-label="글 목록">
+  {% assign posts = paginator.posts | default: site.posts %}
+  {% for post in posts %}
+    {% include entry.html %}
   {% endfor %}
-</ul>
+  {% if posts.size == 0 %}<p class="empty">아직 글이 없습니다.</p>{% endif %}
+</section>
+{% if paginator.total_pages > 1 %}
+  <nav class="pager" aria-label="글 목록 페이지">
+    {% if paginator.previous_page %}
+      <a href="{{ paginator.previous_page_path | relative_url }}">← 이전</a>
+    {% endif %}
+    <span>{{ paginator.page }} / {{ paginator.total_pages }}</span>
+    {% if paginator.next_page %}
+      <a href="{{ paginator.next_page_path | relative_url }}">다음 →</a>
+    {% endif %}
+  </nav>
+{% endif %}
