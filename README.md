@@ -2,7 +2,7 @@
 
 [**새 글 쓰기**](https://github.com/jaegung94/jaegung94.github.io/new/main/_posts?value=---%0Atitle%3A%20%22%EA%B8%80%20%EC%A0%9C%EB%AA%A9%22%0Atags%3A%20%5BDocker%2C%20Infra%5D%0A---%0A%0A%EC%97%AC%EA%B8%B0%EC%97%90%20%EB%B3%B8%EB%AC%B8%EC%9D%84%20%EC%9E%91%EC%84%B1%ED%95%A9%EB%8B%88%EB%8B%A4.%0A) · [글 수정](_posts) · [사진 올리기](https://github.com/jaegung94/jaegung94.github.io/upload/main/assets/photos) · [배포 확인](https://github.com/jaegung94/jaegung94.github.io/actions)
 
-첫 화면 아래의 **최근 글**을 누르면 가장 최근에 쓴 글 다섯 편으로 이동합니다. [글](_pages/posts.html)에서는 전체 목록을, [태그](_pages/tags.html)에서는 선택한 주제의 글을 볼 수 있습니다. [책상](_layouts/desk.html)은 직접 돌려 보는 3D 작업 공간입니다.
+첫 화면 아래의 **최근 글**을 누르면 가장 최근에 쓴 글 다섯 편으로 이동합니다. [글](_pages/posts.html)에서는 전체 목록을, [태그](_pages/tags.html)에서는 선택한 주제의 글을 볼 수 있습니다. [소개 페이지](https://jaegung94.github.io/about/)에서 **내 책상**을 누르면 3D 작업 공간을 돌려 볼 수 있습니다.
 
 ## 웹에서 글 쓰기
 
