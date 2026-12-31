@@ -11,11 +11,15 @@ layout: default
   <h1 class="page-title">글 <span class="total">{{ site.posts.size }}</span></h1>
 {% endif %}
 <section class="entries" aria-label="글 목록">
-  {% assign posts = paginator.posts | default: site.posts %}
-  {% for post in posts %}
+  {% assign entries = site.posts %}
+  {% if paginator.page %}{% assign entries = paginator.posts %}{% endif %}
+  {% assign pinned = entries | where_exp: 'item', 'item.sticky == true' %}
+  {% assign regular = entries | where_exp: 'item', 'item.sticky != true' %}
+  {% assign ordered = pinned | concat: regular %}
+  {% for post in ordered %}
     {% include entry.html %}
   {% endfor %}
-  {% if posts.size == 0 %}<p class="empty">아직 글이 없습니다.</p>{% endif %}
+  {% if entries.size == 0 %}<p class="empty">아직 글이 없습니다.</p>{% endif %}
 </section>
 {% if paginator.total_pages > 1 %}
   <nav class="pager" aria-label="글 목록 페이지">
